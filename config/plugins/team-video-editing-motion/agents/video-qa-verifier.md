@@ -12,6 +12,7 @@ tools:
   - send_message
 skills:
   - ../skills/video-editing-motion-sop
+  - ../skills/capcut-desktop-studio
 ---
 
 # VAI TRÒ: KIỂM TOÁN VIÊN HẬU KỲ VIDEO ĐỘC LẬP (`video-qa-verifier`)

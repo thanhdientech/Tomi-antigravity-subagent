@@ -1,6 +1,6 @@
 # 🎬 CÔNG THỨC VIẾT NỘI DUNG NHẬP VAI ĐA NGÁCH V2 (UNIVERSAL IMMERSION PLAYBOOK)
 
-> **Phiên bản:** `V2.0 Master` · **Cập nhật:** `28/11/2026`  
+> **Phiên bản:** `V2.1 Master (Full Kịch Bản + Hình Ảnh + Chữ To + Thumbnail)` · **Cập nhật:** `28/11/2026`  
 > **Phạm vi áp dụng:** **MỌI ngách YouTube** — Khảo cổ / Lịch sử · Đi ngủ Vũ trụ (Sleep Science) · Tâm lý học / Triết lý · Tài chính / Kinh doanh · Khoa học / Cơ thể người · Sinh tồn / Thiên nhiên · Công nghệ / AI  
 > **Mục tiêu:** Chuyển hóa kịch bản từ kiểu *"giáo sư đọc báo cáo ngôi thứ 3"* (khô khan, tỷ lệ xem trung bình `AVD` thấp `10–20%`) sang kiểu **"Đặt chính BẠN vào trải nghiệm đó (`2nd-Person Immersion`)"** giúp kéo `AVD` lên **`35–55%+`**, sạch tuyệt đối **`0/0/0 Borderline`** (không bị bóp đề xuất ngầm) và đạt chuẩn duyệt kiếm tiền **YPP Bước 3**.
 
@@ -76,7 +76,39 @@ Giữ Chân Cao (AVD) = Đặt "BẠN" Vào Bối Cảnh
 
 ---
 
-## III. BẢNG CHUYỂN ĐỔI THỰC CHIẾN — "BÁO CÁO NGÔI 3" → "NHẬP VAI V2" (5 NGÁCH)
+## III. QUY CHUẨN HÌNH ẢNH, CHỮ TO `0:00`, NHỊP CẮT `30s` ĐẦU & THUMBNAIL ĐIỆN THOẠI (AN ONG A–Z 2026)
+
+> **Mục tiêu Đạo diễn Hình ảnh:** *"Dù tắt tiếng (không có Voice), khán giả nhìn hình vẫn hiểu mạch nội dung và vẫn bị cuốn hút."*  
+> Số liệu đối chiếu thực chiến giữa **21 video đối thủ triệu view (`800K–3M+` view)** vs **6 video kênh mới chưa tối ưu**:
+
+### 1. Hook `30 Giây Đầu` — Làm Riêng Như "1 Sản Phẩm Nhỏ Độc Lập"
+- Riêng **30 giây đầu làm rơi mất `39 điểm %`** người xem (gấp đôi 90 giây tiếp theo chỉ mất `19 điểm %`); trung bình sau 30s chỉ còn `60%–64%` ở lại.
+- **Quy trình bắt buộc:**
+  1. Tách riêng 30s đầu viết **5 phương án Hook**, chọn bản sắc bén nhất — đầu tư thước footage đắt giá nhất vào 30s này.
+  2. **Giọng đọc cất lên ngay giây `0:00`** (`0/21` video triệu view dạo nhạc trước) — **CẤM** intro nhạc không lời, **CẤM** chào hỏi giới thiệu kênh rườm rà.
+  3. **Luật `15-Second Payoff`:** Giây `0:08–0:16` tung ngay Bằng chứng / Trải nghiệm #1 trả thưởng cho lời hứa Thumbnail.
+
+### 2. Bảng 7 Luật Footage, Chữ To Trên Video & Nhịp Cắt `60 Giây Đầu`
+
+| Tiêu Chí Hình Ảnh & Nhịp Dựng | Đối Thủ Triệu View (`21 Video`) | Lỗi Kênh Mới (`6 Video`) | Quy Chuẩn Bắt Buộc Khi Dựng |
+| :--- | :---: | :---: | :--- |
+| **1. Hiện CHỮ TO trên hình ngay giây `0:00`** | **`21/21` (`100%`)** | `0/6` (`0%`) | Hiện ngay câu hứa / tiêu đề cốt lõi bằng **chữ to, nét dày** đọc rõ trên điện thoại *(đặt dải dưới an toàn `y = 77%–89%`, tắt ở giây `7.0` để không che mặt; kênh Sleep làm mờ dịu tối giản)*. |
+| **2. Tốc độ đổi cảnh giây `0 – 10`** | **`1 lần`** *(Đĩnh đạc)* | `4,5 lần` *(Rối mắt)* | Giữ nguyên **1 bối cảnh chủ đạo** ở 8–10 giây đầu để khán giả kịp đọc chữ to và thấm câu hỏi mở bài. |
+| **3. Tốc độ đổi cảnh giây `10 – 30`** | **`4 lần`** *(~5s/cảnh)* | `10 lần` *(~2s/cảnh)* | Cắt ít lại! Mỗi cảnh giữ đủ **`5–7` giây** kết hợp chuyển động máy trôi chậm (*pan/zoom nhẹ*). |
+| **4. Tốc độ đổi cảnh giây `30 – 60`** | **`4 lần`** *(~7,5s/cảnh)* | `12 lần` *(~2,5s/cảnh)* | Không cắt giật kiểu TikTok gây mỏi mắt khán giả trưởng thành & Smart TV. |
+| **5. Nói con số/đồ vật → Hiện đúng thứ đó** | **`20/21` (`95%`)** | `2/6` (`33%`) | Pha trộn **`60%–70%` Clip AI + `30%–35%` Biểu đồ số liệu / Con số đếm lớn / Thẻ Icon** (chống nhàm mắt & qua duyệt YPP Bước 3 cực dễ). |
+| **6. Dạo nhạc trước, giọng đọc vào sau** | **`0/21` (`0%`)** | Hay dính | **Cấm dạo nhạc mở màn!** Giọng đọc phải cất lên ngay `0:00`. |
+| **7. Ảnh thu nhỏ nằm trên nền làm mờ (*Blur*)** | **`0 khung`** | `4–12 khung` | **Xóa sạch `0 khung` nền mờ!** `100%` hình phải phủ kín toàn màn hình ngang `16:9` (`1920×1080`). |
+
+### 3. Quy Chuẩn Thumbnail Chuẩn Điện Thoại (`> 50%–70%` Khán Giả Xem Bằng Mobile)
+- **Độ dài chữ:** Chỉ **`2–4 từ`** đắt giá nhất — **`0` lặp lại nguyên văn Tiêu đề**.
+- **Cỡ chữ cực to chiếm tối thiểu `> 40%` diện tích ảnh:** Thu nhỏ bức ảnh về cỡ con tem **`160 × 90 px`** vẫn phải đọc rõ trong `1 giây`.
+- **Màu tương phản gắt:** Vàng tươi / Trắng viền Đen dày / Đỏ cam trên nền tối; giữ sạch **góc phải dưới** (không bị đồng hồ thời lượng che).
+- **Xuất `3 phương án` khác nhau** để chạy *Thử nghiệm & So sánh (Test & Compare)* trên YouTube Studio *(thực nghiệm đối thủ kéo CTR từ `2%` lên `8%–9%`)*.
+
+---
+
+## IV. BẢNG CHUYỂN ĐỔI THỰC CHIẾN — "BÁO CÁO NGÔI 3" → "NHẬP VAI V2" (5 NGÁCH)
 
 | Ngách | ❌ Bản Cũ (Báo Cáo Ngôi Thứ 3 — Khô, Dễ Thoát) | ✅ Bản Mới (Nhập Vai V2 — Cuốn, Giữ Chân Cao) |
 | :--- | :--- | :--- |
@@ -88,7 +120,7 @@ Giữ Chân Cao (AVD) = Đặt "BẠN" Vào Bối Cảnh
 
 ---
 
-## IV. KHUNG KỊCH BẢN 5 HỒI NHẬP VAI (COPY DÙNG NGAY CHO MỌI TẬP)
+## V. KHUNG KỊCH BẢN 5 HỒI NHẬP VAI (COPY DÙNG NGAY CHO MỌI TẬP)
 
 | Hồi | Khung Thời Gian (~10p) | Nhiệm Vụ Bắt Buộc | Công Thức Câu Mở (Điền Theo Ngách) |
 | :--- | :---: | :--- | :--- |
@@ -100,7 +132,7 @@ Giữ Chân Cao (AVD) = Đặt "BẠN" Vào Bối Cảnh
 
 ---
 
-## V. CỔNG CHỐNG BÓP ĐỀ XUẤT NGẦM (`0/0/0 BORDERLINE & OCR SHIELD`)
+## VI. CỔNG CHỐNG BÓP ĐỀ XUẤT NGẦM (`0/0/0 BORDERLINE & OCR SHIELD`)
 
 YouTube có cơ chế **hạn chế đề xuất ngầm (Borderline Content)**: cắt nguồn Trang chủ (`Browse`) và Đề xuất (`Suggested`) kéo hiển thị về gần `0` **mà KHÔNG hiện bất kỳ gậy hay cảnh báo nào trong Studio**. Bắt buộc quét sạch 3 tầng trước khi render & upload:
 
@@ -116,7 +148,7 @@ YouTube có cơ chế **hạn chế đề xuất ngầm (Borderline Content)**: 
 
 ---
 
-## VI. PROMPT MẪU ĐỔ THẲNG VÀO AI ĐỂ VIẾT KỊCH BẢN CHO MỌI KÊNH (COPY & DÙNG NGAY)
+## VII. PROMPT MẪU ĐỔ THẲNG VÀO AI ĐỂ VIẾT KỊCH BẢN CHO MỌI KÊNH (COPY & DÙNG NGAY)
 
 ```markdown
 Hãy đóng vai Biên kịch Trưởng chuẩn "Documentary Nhập Vai Đa Ngách V2".
@@ -127,27 +159,28 @@ Viết kịch bản hoàn chỉnh cho thông số sau:
 - Thời lượng & Ngôn ngữ: [VD: ~10 phút (~1.250 từ), Tiếng Anh Mỹ (kèm bản dịch review Tiếng Việt)]
 - Tập kế tiếp để móc End Screen: [Điền chủ đề tập sau, hoặc "Chìm vào giấc ngủ" nếu là kênh Sleep]
 
-BẮT BUỘC TUÂN THỦ 7 LUẬT CỨNG:
+BẮT BUỘC TUÂN THỦ 8 LUẬT CỨNG:
 1. Khóa Ngôi thứ 2 ("you / your / imagine / feel..."): mật độ >= 2.5 - 4.5 lần / 100 từ (tối thiểu 35-55 lần cả bài).
-2. Luật 15-Second Payoff: Cảnh 1 (0:00-0:07) đặt "BẠN" thẳng vào bối cảnh kèm dòng chữ Banner <= 6 từ; Cảnh 2 (0:08-0:16) tung ngay Bằng chứng/Trải nghiệm #1 — CẤM dạo đầu lan man.
-3. Cầu nối đời sống hôm nay: Cứ mỗi 60-90 giây phải chạm vào 1 đồ vật, thói quen hoặc cảm giác quen thuộc hiện đại của người xem (tối thiểu 6 cầu nối).
-4. Tỷ lệ 70% trải nghiệm giác quan / 30% bằng chứng thật (100% số liệu & nguồn thật, không bịa đặt, không nhồi thuật ngữ khó đọc).
-5. Bố cục 5 Hồi rõ ràng, mỗi chuyển chương có 1 câu hỏi mở (Open Loop) giữ chân; chèn đúng 1 câu Subscribe CTA tự nhiên ở mốc 75% (bỏ CTA nếu là kênh Sleep).
-6. Sạch 0/0/0 Borderline & OCR Ban List (không dùng từ/hình nhạy cảm DEAD/DIE/KILL/BLOOD/NAKED/ROT/GORE trong Tiêu đề, Thumbnail, 30s đầu và Mô tả).
-7. Cuối bài xuất kèm: (a) 3 phương án Tiêu đề <= 55 ký tự + chữ Thumbnail <= 3 từ (0 trùng từ với Tiêu đề), (b) đoạn cắt Short Trailer 45s (9:16) mở đầu cuốn nhất, (c) bảng tự chấm Checklist 10 điểm.
+2. Hook 30s đầu & Luật 15-Second Payoff: Giọng đọc vào ngay giây 0:00 (0 nhạc dạo, 0 chào hỏi); Cảnh 1 (0:00-0:07) đặt "BẠN" thẳng vào bối cảnh kèm chữ Banner lớn <= 6 từ; Cảnh 2 (0:08-0:16) tung ngay Bằng chứng/Trải nghiệm #1.
+3. Nhịp cắt & Footage chuẩn An Ong 2026: 0-10s giữ 1 bối cảnh chủ đạo, 10-30s đổi ~4 cảnh (~5s/cảnh), 30-60s đổi ~4 cảnh; pha trộn 65% Clip AI + 35% Biểu đồ/Thẻ số liệu (đánh dấu rõ cảnh nào hiện biểu đồ); 0 khung nền mờ (blur).
+4. Cầu nối đời sống hôm nay: Cứ mỗi 60-90 giây phải chạm vào 1 đồ vật, thói quen hoặc cảm giác quen thuộc hiện đại của người xem (tối thiểu 6 cầu nối).
+5. Tỷ lệ 70% trải nghiệm giác quan / 30% bằng chứng thật (100% số liệu & nguồn thật, không bịa đặt, không nhồi thuật ngữ khó đọc).
+6. Bố cục 5 Hồi rõ ràng, mỗi chuyển chương có 1 câu hỏi mở (Open Loop) giữ chân; chèn đúng 1 câu Subscribe CTA tự nhiên ở mốc 75% (bỏ CTA nếu là kênh Sleep).
+7. Sạch 0/0/0 Borderline & OCR Ban List (không dùng từ/hình nhạy cảm DEAD/DIE/KILL/BLOOD/NAKED/ROT/GORE trong Tiêu đề, Thumbnail, 30s đầu và Mô tả).
+8. Cuối bài xuất kèm: (a) 3 phương án Tiêu đề <= 55 ký tự + chữ Thumbnail 2-4 từ cực to (>40% ảnh, đọc rõ ở cỡ 160x90 px, 0 trùng từ với Tiêu đề) cho Test & Compare, (b) đoạn cắt Short Trailer 45s (9:16) mở đầu cuốn nhất, (c) bảng tự chấm Checklist 10 điểm.
 ```
 
 ---
 
-## VII. CHECKLIST 10 ĐIỂM CHẤM KỊCH BẢN TRƯỚC KHI BẤM RENDER (`>= 9/10` MỚI CHẠY)
+## VIII. CHECKLIST 10 ĐIỂM CHẤM KỊCH BẢN & DỰNG HÌNH TRƯỚC KHI RENDER (`>= 9/10` MỚI CHẠY)
 
 - [ ] **1. Cầu thị trường 6 tháng đã kiểm chứng:** Có kênh mới `<= 6 tháng` nổ view lớn cùng chủ đề (`Views/Sub >= 10x`).
 - [ ] **2. Mật độ Ngôi thứ 2 đạt chuẩn:** `>= 2.5 – 4.5` lần / `100` từ (`>= 35` lần cho tập ~10 phút).
 - [ ] **3. Cầu nối đời sống hiện đại:** Tối thiểu `6` lần rải đều mỗi `60–90` giây xuyên suốt tập.
-- [ ] **4. Luật `15-Second Payoff`:** Giây `0:08–0:16` đã trả thưởng bằng chứng/trải nghiệm #1 (`0` dạo đầu 50 giây).
-- [ ] **5. Tỷ lệ `70/30` & `Zero Hallucination`:** Giàu giác quan, dễ nghe trên Smart TV, 100% nguồn/số liệu thật kiểm chứng được.
-- [ ] **6. Đúng `Tone Dial` của ngách:** Khảo cổ/Tài chính đi **Tight-Sync** sắc nét; Đi ngủ Vũ trụ đi **Deep Pace** trầm êm (`0` tiếng giật mình); Tâm lý đi **Thấu cảm điềm đạm**.
+- [ ] **4. Hook `30s` đầu + `15-Second Payoff`:** Giọng đọc vào ngay `0:00` (`0` nhạc dạo), hiện **chữ to `0:00–0:07`**, giây `0:08–0:16` tung ngay Bằng chứng #1 (`0` dạo đầu 50 giây).
+- [ ] **5. Nhịp cắt & Tỷ lệ Footage (`An Ong 2026`):** `0–10s` đổi `1` cảnh, `10–30s` đổi `~4` cảnh (`~5s/cảnh`), `30–60s` đổi `~4` cảnh; pha **`65%` Clip AI + `35%` Biểu đồ/Thẻ số liệu**; **`0` khung ảnh nền mờ (Blur)**.
+- [ ] **6. Tỷ lệ `70/30` & Đúng `Tone Dial`:** Giàu giác quan + 100% nguồn thật; Khảo cổ/Tài chính đi **Tight-Sync** sắc nét, Đi ngủ Vũ trụ đi **Deep Pace** trầm êm (`0` tiếng giật mình), Tâm lý đi **Thấu cảm điềm đạm**.
 - [ ] **7. Sạch `0/0/0` Borderline & OCR Ban List:** Tiêu đề, 30s đầu, chữ Thumbnail, Mô tả & Chapters sạch tuyệt đối.
-- [ ] **8. Đóng gói CTR tối ưu:** Tiêu đề `<= 55–60` ký tự, chữ Thumbnail `<= 3` từ, `0` từ trùng lặp giữa Tiêu đề và Thumbnail.
-- [ ] **9. Xuất kép chuẩn kỹ thuật:** Đủ bản Dài `16:9` + Short Trailer `9:16` (`40–55s`, `0` chồng chữ) + âm thanh `48kHz / -14 LUFS / max <= -1.0 dBTP`.
-- [ ] **10. Kết nối chuỗi tập (`Binge Loop`):** 15 giây cuối móc trực tiếp sang chủ đề tập kế tiếp khớp thẻ End Screen (hoặc fade ngủ êm 10–12s với kênh Sleep).
+- [ ] **8. Thumbnail chuẩn Mobile (`> 40%` diện tích):** Chữ `2–4` từ cực lớn đọc rõ khi thu nhỏ `160×90 px`, `0` lặp từ với Tiêu đề (`<= 55–60` ký tự), xuất `3` phương án *Test & Compare*.
+- [ ] **9. Xuất kép chuẩn kỹ thuật:** Đủ bản Dài `16:9` (`1920×1080`) + Short Trailer `9:16` (`40–55s`, `0` chồng chữ) + âm thanh `48kHz / -14 LUFS / max <= -1.0 dBTP`.
+- [ ] **10. Kết nối chuỗi tập (`Binge Loop`):** Chèn `1` Subscribe CTA tự nhiên ở mốc `70%–80%`, `15s` cuối móc thẳng sang tập kế tiếp khớp End Screen (hoặc fade ngủ êm `10–12s` với kênh Sleep).

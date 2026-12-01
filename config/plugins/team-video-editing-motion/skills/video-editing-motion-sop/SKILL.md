@@ -6,7 +6,7 @@ description: "SOP Team 5 (Edit & Motion): Điều phối 4 subagent cho Edit FFm
 # SOP Team 5 — Edit Video, Motion & Hậu Kỳ (`team-video-editing-motion`)
 
 ## 1. Nhân Sự Cố Định Trong Team 5
-- **`video-editor-ffmpeg`**: Edit video local `ai-video-studio` `:5186` (28 style HTML→MP4, ~200 HyperFrames, ~90 template, lồng tiếng AI) + `create-and-edit-video` (Auto-Editor, Editly, FFmpeg, xuất TikTok/YT/FB hàng loạt).
+- **`video-editor-ffmpeg`**: Edit video local `ai-video-studio` `:5186` (28 style HTML→MP4, ~200 HyperFrames, ~90 template, lồng tiếng AI), `create-and-edit-video` (Auto-Editor, Editly, FFmpeg, xuất TikTok/YT/FB hàng loạt) và `capcut-desktop-studio` (dựng Project Draft CapCut Desktop qua `pyCapCut` tại `J:\CapCut Drafts` & CapCut Web Seedance 2.5 qua Omni-Browser v3.0).
 - **`video-motion-coder`**: Lập trình video bằng code: `Remotion`, `Motion Canvas`, `Manim`, `kinetic-reel` (Canvas 2D / Three.js khớp nhịp nhạc) và `painted-animation` (p5.js + p5.brush màu nước).
 - **`video-tutorial-producer`**: Quay & biên tập video hướng dẫn chức năng (`recordly-tutorial-ai`: giọng đọc AI, phụ đề `.SRT`, Auto-Zoom).
 - **`video-qa-verifier`**: Kiểm toán hậu kỳ độc lập (`ffprobe` + kiểm tra `.SRT` UTF-8 + trích frame PNG mở đọc bằng `read_file` — không tự sửa file gốc).

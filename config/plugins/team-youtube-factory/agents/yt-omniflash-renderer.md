@@ -46,8 +46,14 @@ cd "$TOOL_DIR"   # BẮT BUỘC cd vào thư mục gốc tool trước mọi l�
    - Trước khi chọn/đổi giọng mới, BẮT BUỘC tra cứu & kiểm chứng mã `vid` thật trong thư viện chung `D:\xampp\htdocs\voice-catalog\VOICES_DATA.json` qua `voice_catalog_cli.py --verify "<vid>"` (hỗ trợ 231 giọng: `elevenlabs`, `vbee`, `minimax`, `fishaudio`, `edge`, `kokoro`; cấm bịa Voice ID).
    - `& $PY_VENV "$TOOL\flow_tts.py" --tts-mode srt --srt-file "$BASE\5 srt\Phu_De_Anh_TTS.srt" --out-dir "$BASE\5 srt" --voice "<voice_en>" --config "$BASE\flow_config.json"`
    - Nếu gặp `429 Rate Limit` → giảm `tts_threads` xuống `2` trong `flow_config.json`.
-4. **Bước 9 — Nhạc nền BGM 8 pha:**
-   - `& $PY_VENV "$TOOL_DIR\omniflash\FlowMusic_Auto\flowmusic_batch.py" --csv "$BASE\4 am nhac sfx\Buoc_9_SFX_Music.csv" --out-dir "$BASE\4 am nhac sfx" --config "$BASE\flow_config.json"`
+4. **Bước 9 — Nhạc nền BGM Chính Chủ Trên Suno Premier (`Profile 99 / Tai suno` — CẤM Bên Thứ 3):**
+   - **BẮT BUỘC** dùng script chính chủ của Team 12 (chạy bằng Python313) thay cho dịch vụ Suno bên thứ 3 để giữ 100% quyền thương mại & tự động lưu **Bộ Chứng Cứ Bản Quyền 5 Lớp** (xem `references\SUNO_PREMIER_DIRECT_RENDER_SOP.md`):
+     ```powershell
+     $PY313 = "python"
+     $SUNO  = "%USERPROFILE%\.gemini\config\plugins\team-youtube-factory\scripts\suno_premier_render.py"
+     & $PY313 $SUNO --channel "<TenKenh>" --workspace-name "<TenWorkspaceKenh>" --video "<TenVideo>" --scene-start 1 --scene-end 15 --styles "<StylesPrompt>" --format mp3 --out-dir "$BASE\4 am nhac sfx" --episode-dir "$BASE"
+     ```
+   - Đảm bảo đúng Workspace theo tên kênh (`https://suno.com/create?wid=<wid>`), đúng tên bài hát `<TenKenh>_<TenVideo>_Canh<XX>_den_Canh<YY>`, tải file MP3/WAV chính thức qua UI `/song/<uuid>` + kiểm `ffprobe`, và lưu đủ 5 lớp chứng cứ vào `_SUNO_PREMIER_COPYRIGHT_VAULT\evidence\<song_id>\` + `$BASE\suno_copyright_evidence\`.
 5. **Bước 12 — QA Sync & Ghép Thành Phẩm (`qa_audio_sync_merge.py`):**
    - Chạy kiểm tra trước (KHÔNG có `--fix`), đọc log sạch 0 thiếu cảnh/lệch tiếng → mới chạy ghép thật với `--fix --out "$BASE\FINAL\<TenVideo>.mp4"`.
    - Đóng gói `GOI_UPLOAD_YOUTUBE_CHUAN_SEO_2026\` (đổi tên file gạch ngang chuẩn SEO + `.en.srt` + 6 Thumbnail + Metadata).

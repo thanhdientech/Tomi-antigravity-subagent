@@ -114,3 +114,12 @@ Mọi tập video sản xuất bởi Team 12 bắt buộc đi qua **2 Cổng T�
 3. **Vòng Lặp Tự Học Hằng Ngày (Ưu Tiên Tool `Tim Ngach --timeframe 6` Lọc Kênh Mới `<= 6 Tháng` + Official Reports):**
    - `yt-niche-radar` ưu tiên quét bằng chính **`E:\DIEN APP\Xây Kênh Youtube\Tim Ngach\agent_cli.py --timeframe 6`** (`YouTube Niche Radar V2.2` + `youtube_verifier.py` + `swipe.py`) với **bộ lọc bắt buộc: Kênh mới lập `<= 6 tháng` (`channel_age <= 180 ngày`, kiểm chứng ngày tham gia & số Sub thực, tỷ lệ `Views/Sub >= 3x` và Outlier `>= 2.5x`)** — vì kênh cũ đã có sẵn trăm nghìn Sub kéo view nhờ tệp cũ, không phản ánh lực kéo lạnh của kênh mới (nếu có trích dẫn kênh cũ để học cấu trúc thì bắt buộc tách riêng nhãn `Kênh cũ sẵn Sub`).
    - Kết hợp kiểm chứng `HTTP 200` tài liệu chính thức (`support.google.com/youtube`, `blog.youtube`) để cập nhật thẳng danh sách đề tài Outlier thực chiến vào `research_logs/` và `MEMORY.md` riêng của từng kênh.
+
+## 9. Quy Chuẩn Render Nhạc Nền Trực Tiếp Suno Premier Chính Chủ & Lưu Chứng Cứ Bản Quyền 5 Lớp
+- **Tài liệu SOP chi tiết:** `plugins\team-youtube-factory\references\SUNO_PREMIER_DIRECT_RENDER_SOP.md`
+- **Script tự động 1 lệnh (Python313):** `plugins\team-youtube-factory\scripts\suno_premier_render.py`
+- **4 Thiết luật bắt buộc cho mọi kênh:**
+  1. **Cấm bên thứ 3:** 100% nhạc nền BGM tạo trực tiếp trên **Suno Premier** (`Profile 99` / Bridge key `Tai suno` · `<YOUR_SUNO_EMAIL>` · `@<YOUR_SUNO_HANDLE>` · Invoice `<YOUR_SUNO_INVOICE_ID>` · Receipt `<YOUR_SUNO_RECEIPT_ID>` · hạn `28/11/2026–28/11/2027`).
+  2. **1 Kênh = 1 Workspace Suno:** Luôn tạo & mở đúng `https://suno.com/create?wid=<workspace_id>` theo tên kênh (vd: `KosmosGeist_Sleep_Science` `wid=361010c7-2284-426d-ba07-04e91995914c`) trước khi tạo nhạc để dễ quản lý & tra cứu.
+  3. **Đặt tên bài hát chuẩn trên Suno:** `<TenKenh>_<TenVideo>_Canh<XX>_den_Canh<YY>` (vd: `KosmosGeist_Ep01_EmptySpace_Canh01_den_Canh12`).
+  4. **Tải chính thức & Tự động lưu Bộ Chứng Cứ Bản Quyền 5 Lớp:** Tải file MP3/WAV thật qua giao diện `/song/<uuid>` (lưu ý hạn mức `60` bài mở khóa/tháng của Suno Premier), kiểm chứng `ffprobe` + `SHA-256`, và lưu đồng bộ 5 lớp chứng cứ (`Invoice/Receipt PDF` · `raw_clip_metadata.json` có `ownership_reason=subscribed` · `raw_billing_snapshot.json` · `audio_sha256_ffprobe.json` · `suno_song_proof.png` · `CONTENT_ID_DISPUTE_READY_EN.txt`) vào `_SUNO_PREMIER_COPYRIGHT_VAULT\evidence\<song_id>\`, thư mục bản quyền kênh và thư mục tập video.

@@ -18,6 +18,25 @@
       ],
       "security_audit": "PASS (0 shell/exec, 0 network, 0 credential reads, 0 prompt injection across 24 files)",
       "notes": "Patched all 6 Python scripts for Windows utf-8-sig and unified scripts/ directory imports; adapted playbooks to Antigravity Team 12."
+    },
+    {
+      "slug": "capcut-desktop-studio",
+      "upstream_url": "https://github.com/sun-guannan/VectCutAPI",
+      "secondary_upstreams": [
+        "https://github.com/GuanYixuan/pyCapCut",
+        "https://github.com/juliang8507/cli-anything-capcut"
+      ],
+      "license": "Apache-2.0 / MIT",
+      "stars_at_ingest": 2409,
+      "ingested_at": "2026-12-01",
+      "slot": "team-plugin-skill",
+      "target_path": "plugins/team-video-editing-motion/skills/capcut-desktop-studio",
+      "integrated_agents": [
+        "video-editor-ffmpeg",
+        "video-qa-verifier"
+      ],
+      "security_audit": "PASS (Gate 1: 0 findings across 5 quarantined docs; Gate 2 independent skill-security-qa: PASS, 0 BLOCK, 3/3 FTS5 Top 1, CLI Exit 0)",
+      "notes": "Built native Python313 CLI (capcut_draft_cli.py) on pycapcut-0.0.4 with J:\\CapCut Drafts plain_json support, J:\\CapCut_UserData NTFS Junction check, and Omni-Browser v3.0 Seedance 2.5 workflow."
     }
   ]
 }

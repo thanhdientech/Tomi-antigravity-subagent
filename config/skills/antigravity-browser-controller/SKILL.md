@@ -20,11 +20,13 @@ Kỹ năng chuyên sâu điều khiển toàn diện mọi trình duyệt web (C
 
 ## 1. Năng Lực Cốt Lõi (Core Capabilities)
 
-1. **Điều Phối Đa Profile (Multi-Profile Support v2.1):**
-   - Điều khiển song song nhiều profile Chrome/Cốc Cốc/Edge trên cùng một máy tính mà không làm mất cookie, session hay xung đột kết nối.
-   - Nhận diện profile linh hoạt:
-     - Theo tên đặt thủ công trong Popup Extension (`default`, `profile_1`, `profile_2`, `work`, `marketing`...).
-     - Tự động nhận diện (Auto-Inference) qua cấu hình ánh xạ động trong `profile_map.json` (tùy chọn theo Email đăng nhập hoặc URL đặc thù).
+1. **Điều Phối Đa Profile & Đa Agent An Toàn (Multi-Agent Hybrid v3.0):**
+   - **Tab Riêng Chống Ghi Đè (Isolated Agent Tab):** Khi Agent truyền `--agent <agent_id>` (hoặc biến môi trường `ANTIGRAVITY_AGENT_ID`), Bridge tự mở **tab nền riêng** (`active: false` ở chế độ `silent`) dành cho Agent đó — tuyệt đối KHÔNG ghi đè tab người dùng hay tab Agent khác (`409 TAB_OWNED_BY_OTHER_AGENT`).
+   - **Hàng Đợi Tự Chờ FIFO Thông Minh:**
+     - `silent` (chuột ẩn/CDP ngầm): tối đa **2 Agent chạy song song trên 2 tab riêng** trong cùng 1 profile; Agent thứ 3 trở lên **tự động dừng chờ theo hàng đợi FIFO** đến khi có slot trống.
+     - `normal` (chuột thật/focus cửa sổ): **khóa độc quyền 1 Agent/profile**; mọi Agent khác tự động xếp hàng chờ cho tới khi `release` (hoặc hết `ttl=120s`).
+   - **Tự Động Gỡ Debugger Chống Tràn RAM (`Auto-Detach Anti-OOM`):** Khi `release` hoặc hết `ttl`, Bridge tự gửi `cdp_detach` để tắt thanh *"started debugging this browser"*, tránh lỗi `Aw, Snap! Out of Memory`.
+   - Nhận diện profile linh hoạt qua Popup Extension hoặc ánh xạ động trong `profile_map.json`.
 
 2. **Nạp File Nhị Phân Ngầm Qua CDP Native (Bypass Sandbox):**
    - Nạp file Ảnh (`.jpg`, `.png`, `.webp`) hoặc Video (`.mp4`, `.mov`) trực tiếp từ ổ cứng vào `<input type="file">` của trang web qua lệnh CDP `DOM.setFileInputFiles`.
@@ -120,23 +122,32 @@ python "%USERPROFILE%\.gemini\config\skills\antigravity-browser-controller\scrip
 
 ---
 
-## 5. Các Lệnh Điều Khiển Trình Duyệt Qua CLI (`cli.py`)
+## 5. Các Lệnh Điều Khiển Trình Duyệt Qua CLI (`cli.py` v3.0 — Multi-Agent Safe)
 
 ```powershell
-# 1. Kiểm tra danh sách các profile đang kết nối
-curl http://127.0.0.1:8766/status
+$PY  = "python"
+$CLI = "$env:USERPROFILE\.gemini\config\skills\antigravity-browser-controller\scripts\cli.py"
 
-# 2. Xem danh sách tab đang mở trên Profile 1
-python "%USERPROFILE%\.gemini\config\skills\antigravity-browser-controller\scripts\cli.py" -p "profile_1" tabs
+# 1. Kiểm tra trạng thái & danh sách khóa/hàng đợi trên từng Profile
+& $PY $CLI status
+& $PY $CLI locks
 
-# 3. Điều khiển Profile 2 điều hướng tới URL
-python "%USERPROFILE%\.gemini\config\skills\antigravity-browser-controller\scripts\cli.py" -p "profile_2" goto "https://google.com"
+# 2. Mở phiên Agent độc lập (tự mở tab nền riêng không đè tab người dùng / tự chờ hàng đợi FIFO nếu bận)
+& $PY $CLI -p "infoasia" -a "qa_bot" --mode silent acquire --url "https://infoasia.vn"
+& $PY $CLI -p "infoasia" -a "qa_bot" click -t "Liên hệ"
+& $PY $CLI -p "infoasia" -a "qa_bot" screenshot -o "shot_qa.png"
 
-# 4. Chụp ảnh màn hình từ Profile work
-python "%USERPROFILE%\.gemini\config\skills\antigravity-browser-controller\scripts\cli.py" -p "work" screenshot -o "shot_work.png"
+# 3. Nhả khóa khi xong (TỰ ĐỘNG gỡ Chrome Debugger chống Aw, Snap! và gọi Agent kế tiếp)
+& $PY $CLI -p "infoasia" -a "qa_bot" release              # Giữ tab, gỡ debugger
+& $PY $CLI -p "infoasia" -a "qa_bot" release --close-tab  # Đóng luôn tab riêng của Agent
 
-# 5. Click vào nút trên web theo văn bản hiển thị
-python "%USERPROFILE%\.gemini\config\skills\antigravity-browser-controller\scripts\cli.py" -p "default" click -t "Đăng"
+# 4. Hoặc gọi thẳng goto với --agent (tự acquire + mở tab riêng trong 1 bước)
+& $PY $CLI -p "profile_2" -a "research_bot" goto "https://google.com"
+& $PY $CLI -p "profile_2" -a "research_bot" release --close-tab
+
+# 5. Xem danh sách tab kèm nhãn 🔒 [AGENT: ...] & gỡ debugger khẩn cấp
+& $PY $CLI -p "infoasia" tabs
+& $PY $CLI -p "infoasia" detach --all
 ```
 
 ---

@@ -1,6 +1,9 @@
 """
-Antigravity Omni-Browser CLI (Multi-Profile Edition)
-Giao diện dòng lệnh 1-chạm điều khiển song song nhiều Chrome Profile
+Antigravity Omni-Browser CLI v3.0 (Multi-Profile & Multi-Agent Safe Edition)
+Giao diện dòng lệnh điều khiển song song nhiều Chrome Profile & nhiều Agent an toàn:
+- Tab riêng theo --agent / ANTIGRAVITY_AGENT_ID (không đè tab người dùng hay agent khác)
+- Hàng đợi tự chờ FIFO khi cùng profile bận (silent tối đa 2 tab; normal độc quyền 1 agent)
+- Tự động gỡ Chrome Debugger (cdp_detach) khi release để chống tràn RAM / Aw, Snap!
 """
 
 import argparse
@@ -15,21 +18,51 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 BRIDGE_HTTP_URL = "http://127.0.0.1:8766"
 
-def call_bridge(action_dict, timeout=65):
-    url = f"{BRIDGE_HTTP_URL}/action"
-    data = json.dumps(action_dict).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
-    
+
+def call_http(path: str, payload: dict | None = None, timeout: int = 135):
+    url = f"{BRIDGE_HTTP_URL}{path}"
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"}, method="POST")
+    else:
+        req = urllib.request.Request(url, method="GET")
+
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        try:
+            body = e.read().decode("utf-8")
+            return json.loads(body)
+        except Exception:
+            return {"status": "error", "error": f"HTTP {e.code}: {e.reason}"}
     except urllib.error.URLError as e:
         print(f"[-] Lỗi kết nối tới Bridge Server ({BRIDGE_HTTP_URL}): {e}")
-        print("    Vui lòng đảm bảo server đang chạy: python server.py")
+        print("    Vui lòng đảm bảo server đang chạy: profile_scanner.py --ensure-bridge")
         sys.exit(1)
     except Exception as e:
         print(f"[-] Lỗi: {e}")
         sys.exit(1)
+
+
+def call_bridge(action_dict: dict, args=None, timeout: int = 135):
+    payload = dict(action_dict)
+    if args is not None:
+        if getattr(args, "profile", None) and "profile" not in payload:
+            payload["profile"] = args.profile
+        if getattr(args, "agent", None) and "agent_id" not in payload:
+            payload["agent_id"] = args.agent
+        if getattr(args, "mode", None) and "mode" not in payload:
+            payload["mode"] = args.mode
+        if getattr(args, "tab", None) is not None and "tabId" not in payload:
+            payload["tabId"] = args.tab
+        if getattr(args, "wait_timeout", None) is not None and "wait_timeout" not in payload:
+            payload["wait_timeout"] = args.wait_timeout
+        if getattr(args, "ttl", None) is not None and "ttl" not in payload:
+            payload["ttl"] = args.ttl
+        timeout = max(timeout, int(getattr(args, "wait_timeout", 120)) + 20)
+    return call_http("/action", payload=payload, timeout=timeout)
+
 
 def get_profiles_list():
     try:
@@ -38,6 +71,7 @@ def get_profiles_list():
     except Exception:
         return []
 
+
 def check_status():
     try:
         with urllib.request.urlopen(f"{BRIDGE_HTTP_URL}/status", timeout=3) as resp:
@@ -45,21 +79,42 @@ def check_status():
     except Exception:
         return None
 
+
 def main():
-    parser = argparse.ArgumentParser(description="Antigravity Omni-Browser CLI — Điều khiển đa Profile Chrome song song")
-    parser.add_argument("--profile", "-p", type=str, default=None, help="Tên hoặc mã Profile cần điều khiển (ví dụ: 67, 24, suno, facebook)")
-    parser.add_argument("--mode", "-m", choices=["silent", "normal"], default="silent", help="Chế độ chạy: silent (chuột ẩn/ngầm, không cướp màn hình) hoặc normal (đưa cửa sổ lên xem trực tiếp)")
+    parser = argparse.ArgumentParser(description="Antigravity Omni-Browser CLI v3.0 — Đa Profile & Đa Agent An Toàn")
+    parser.add_argument("--profile", "-p", type=str, default=None, help="Tên hoặc mã Profile (vd: 67, 54, infoasia)")
+    parser.add_argument("--agent", "-a", type=str, default=os.environ.get("ANTIGRAVITY_AGENT_ID"), help="ID riêng của Agent để mở tab độc lập & xếp hàng đợi FIFO (vd: qa_bot, yt_upload)")
+    parser.add_argument("--mode", "-m", choices=["silent", "normal"], default="silent", help="silent (tab nền/chuột ẩn, tối đa 2 agent) hoặc normal (độc quyền 1 agent, focus cửa sổ)")
+    parser.add_argument("--tab", type=int, default=None, help="Chỉ định tabId cụ thể (tự kiểm tra quyền sở hữu tab)")
+    parser.add_argument("--wait-timeout", type=int, default=120, help="Thời gian tối đa (giây) chờ hàng đợi FIFO khi profile bận (mặc định 120s)")
+    parser.add_argument("--ttl", type=int, default=120, help="Thời gian tự động nhả khóa nếu agent treo/im lặng (mặc định 120s)")
     subparsers = parser.add_subparsers(dest="command", help="Lệnh hành động")
 
-    # status
-    subparsers.add_parser("status", help="Kiểm tra trạng thái kết nối của các Chrome Profiles")
+    # status / profiles / locks
+    subparsers.add_parser("status", help="Kiểm tra trạng thái Bridge v3.0 và các Chrome Profiles")
+    subparsers.add_parser("profiles", help="Liệt kê các Chrome Profile đang kết nối trực tuyến")
+    subparsers.add_parser("locks", help="Xem danh sách Agent đang giữ khóa tab & hàng đợi chờ trên từng Profile")
 
-    # profiles
-    subparsers.add_parser("profiles", help="Liệt kê danh sách tất cả các Chrome Profile đang kết nối trực tuyến")
+    # acquire / release (Multi-Agent Session)
+    p_acq = subparsers.add_parser("acquire", help="Đăng ký phiên Agent (tự chờ hàng đợi nếu bận & mở tab riêng không đè tab cũ)")
+    p_acq.add_argument("--url", type=str, default=None, help="URL mở sẵn trong tab riêng của Agent")
+    p_acq.add_argument("--new-tab", action="store_true", help="Ép mở thêm tab mới kể cả khi Agent đã có tab")
+
+    p_rel = subparsers.add_parser("release", help="Nhả khóa phiên Agent, tự động gỡ Chrome Debugger (chống Aw, Snap!) và đánh thức Agent đang chờ")
+    p_rel.add_argument("--close-tab", action="store_true", help="Đóng luôn tab riêng của Agent sau khi làm xong")
+
+    # open-tab / close-tab / detach
+    p_open = subparsers.add_parser("open-tab", help="Mở một tab mới (mặc định mở nền không cướp focus khi mode=silent)")
+    p_open.add_argument("url", nargs="?", default="about:blank", help="URL cần mở")
+
+    subparsers.add_parser("close-tab", help="Đóng tab (tự gỡ Chrome Debugger trước khi đóng)")
+
+    p_det = subparsers.add_parser("detach", help="Gỡ thanh 'started debugging this browser' khỏi tab để giải phóng RAM")
+    p_det.add_argument("--all", action="store_true", help="Gỡ debugger khỏi toàn bộ các tab đang gắn trên profile")
 
     # goto / navigate
-    p_goto = subparsers.add_parser("goto", help="Điều hướng tới một trang web")
-    p_goto.add_argument("url", type=str, help="Địa chỉ URL (ví dụ: https://suno.com/create)")
+    p_goto = subparsers.add_parser("goto", help="Điều hướng tới một trang web (khi có --agent sẽ tự mở tab riêng)")
+    p_goto.add_argument("url", type=str, help="Địa chỉ URL")
     p_goto.add_argument("--timeout", type=int, default=30, help="Thời gian chờ tải trang")
 
     # click
@@ -79,13 +134,14 @@ def main():
     p_upload.add_argument("selector", type=str, help="Selector của ô input file")
     p_upload.add_argument("file_path", type=str, help="Đường dẫn file trên máy tính cần upload")
 
-    # eval / run-script
+    # eval
     p_eval = subparsers.add_parser("eval", help="Chạy một đoạn mã JavaScript trong trang web")
     p_eval.add_argument("code", type=str, help="Mã JavaScript cần thực thi")
 
     # screenshot
-    p_screen = subparsers.add_parser("screenshot", help="Chụp ảnh màn hình tab trình duyệt đang mở")
+    p_screen = subparsers.add_parser("screenshot", help="Chụp ảnh màn hình tab (Silent CDP không cướp màn hình)")
     p_screen.add_argument("--out", "-o", type=str, default="screenshot.png", help="Đường dẫn lưu file ảnh")
+    p_screen.add_argument("--keep-debugger", action="store_true", help="Giữ kết nối CDP debugger sau khi chụp (mặc định tự gỡ nếu không có phiên --agent)")
 
     # dom
     p_dom = subparsers.add_parser("dom", help="Đọc cấu trúc DOM, text hoặc các nút bấm trên trang")
@@ -94,15 +150,12 @@ def main():
     # scroll
     p_scroll = subparsers.add_parser("scroll", help="Cuộn trang web")
     p_scroll.add_argument("--direction", "-d", choices=["up", "down"], default="down", help="Hướng cuộn")
-    p_scroll.add_argument("--amount", "-a", type=int, default=500, help="Khoảng cách cuộn (pixels)")
+    p_scroll.add_argument("--amount", "-n", type=int, default=500, help="Khoảng cách cuộn (pixels)")
 
-    # logs
+    # logs / tabs / download
     subparsers.add_parser("logs", help="Lấy danh sách lỗi console để debug")
+    subparsers.add_parser("tabs", help="Xem danh sách tất cả các tab đang mở (kèm nhãn Agent sở hữu)")
 
-    # tabs
-    subparsers.add_parser("tabs", help="Xem danh sách tất cả các tab đang mở trong Chrome")
-
-    # download
     p_down = subparsers.add_parser("download", help="Tải một file về máy")
     p_down.add_argument("url", type=str, help="URL file cần tải")
     p_down.add_argument("--filename", type=str, default=None, help="Tên file lưu")
@@ -112,14 +165,14 @@ def main():
     if args.command == "status":
         st = check_status()
         if not st:
-            print("[-] Bridge Server chưa chạy! Chạy lệnh: python server.py")
+            print("[-] Bridge Server chưa chạy! Chạy lệnh: profile_scanner.py --ensure-bridge")
         elif st.get("extension_connected"):
-            print(f"[+] 🟢 CÁC PROFILES ĐANG KẾT NỐI TRỰC TUYẾN ({len(st.get('active_profiles', []))} profiles):")
+            ls = st.get("locks_summary") or {}
+            print(f"[+] 🟢 BRIDGE v{st.get('version', '?')} — {len(st.get('active_profiles', []))} profile trực tuyến | Active Agents: {ls.get('active_sessions', 0)} | Waiting: {ls.get('waiting_agents', 0)}")
             for p in st.get("active_profiles", []):
                 print(f"    • Profile: '{p}'")
         else:
-            print("[+] 🟡 BRIDGE SERVER: Đang chạy, nhưng CHƯA THẤY Profile Chrome nào kết nối.")
-            print("    Vui lòng mở Google Chrome (Profile 67 hoặc Profile khác) và bật Extension!")
+            print(f"[+] 🟡 BRIDGE SERVER v{st.get('version', '?')}: Đang chạy, chưa thấy Profile Chrome nào kết nối.")
 
     elif args.command == "profiles":
         profs = get_profiles_list()
@@ -127,23 +180,102 @@ def main():
         for idx, p in enumerate(profs, 1):
             print(f"    [{idx}] '{p}'")
 
-    elif args.command == "goto":
-        target = f" [Profile: {args.profile}]" if args.profile else ""
-        print(f"[*] Đang điều hướng tới: {args.url}{target} ...")
-        res = call_bridge({"action": "navigate", "url": args.url, "timeout": args.timeout, "profile": args.profile})
+    elif args.command == "locks":
+        res = call_http("/locks", timeout=5)
+        if res.get("status") != "ok":
+            print(f"[-] Lỗi đọc locks: {res.get('error')}")
+            sys.exit(1)
+        profs = res.get("profiles") or {}
+        limits = res.get("limits") or {}
+        print(f"[+] 🔒 TRẠNG THÁI KHÓA & HÀNG ĐỢI (Bridge v{res.get('version')} | silent max={limits.get('max_concurrent_silent')} | normal max={limits.get('max_concurrent_normal')}):")
+        if not profs:
+            print("    (Trống — hiện chưa có Agent nào đang giữ khóa)")
+        for pname, state in profs.items():
+            print(f"  • Profile '{pname}':")
+            for a in state.get("active", []):
+                print(f"      🟢 ACTIVE  | agent='{a['agent_id']}' | mode={a['mode']} | tab=#{a['tabId']} | idle={a['idle_sec']}s/{a['ttl']}s")
+            for w in state.get("waiting", []):
+                print(f"      ⏳ WAITING | #{w['position']} agent='{w['agent_id']}' | mode={w['mode']} | waited={w['wait_sec']}s")
+
+    elif args.command == "acquire":
+        if not args.agent:
+            print("[-] Cần truyền --agent <tên_agent> (hoặc đặt biến môi trường ANTIGRAVITY_AGENT_ID) khi gọi acquire!")
+            sys.exit(1)
+        res = call_http("/session/acquire", payload={
+            "profile": args.profile,
+            "agent_id": args.agent,
+            "mode": args.mode,
+            "url": args.url,
+            "new_tab": args.new_tab,
+            "wait_timeout": args.wait_timeout,
+            "ttl": args.ttl,
+        }, timeout=max(30, args.wait_timeout + 20))
         if res.get("status") == "ok":
-            print(f"[+] [{res.get('profile')}] Đã tải trang thành công! Tiêu đề: {res.get('title')}")
+            print(f"[+] 🔒 [{res.get('profile')}] Agent '{args.agent}' đã nhận Tab riêng #{res.get('tabId')} (mode={res.get('mode')}, waited={res.get('waited_sec')}s, reused={res.get('reused_tab')})")
+        else:
+            print(f"[-] Thất bại ({res.get('code', 'ERROR')}): {res.get('error')}")
+            sys.exit(1)
+
+    elif args.command == "release":
+        if not args.agent:
+            print("[-] Cần truyền --agent <tên_agent> khi gọi release!")
+            sys.exit(1)
+        res = call_http("/session/release", payload={
+            "profile": args.profile,
+            "agent_id": args.agent,
+            "close_tab": args.close_tab,
+            "detach": True,
+        }, timeout=15)
+        if res.get("status") == "ok":
+            print(f"[+] 🔓 [{res.get('profile', args.profile or 'all')}] Đã nhả khóa Agent '{args.agent}' (released={res.get('released')}, tab=#{res.get('tabId')}, close_tab={args.close_tab}, detached={res.get('detached')})")
         else:
             print(f"[-] Thất bại: {res.get('error')}")
+            sys.exit(1)
+
+    elif args.command == "open-tab":
+        res = call_bridge({"action": "open_tab", "url": args.url, "active": (args.mode == "normal")}, args=args)
+        if res.get("status") == "ok":
+            print(f"[+] [{res.get('profile')}] Đã mở tab mới #{res.get('tabId')} (active={res.get('active')}): {res.get('url')}")
+        else:
+            print(f"[-] Thất bại: {res.get('error')}")
+            sys.exit(1)
+
+    elif args.command == "close-tab":
+        res = call_bridge({"action": "close_tab"}, args=args)
+        if res.get("status") == "ok":
+            print(f"[+] [{res.get('profile')}] Đã đóng tab #{res.get('closedTabId')} (detached={res.get('detached', True)})")
+        else:
+            print(f"[-] Thất bại: {res.get('error')}")
+            sys.exit(1)
+
+    elif args.command == "detach":
+        res = call_bridge({"action": "cdp_detach", "all": args.all}, args=args)
+        if res.get("status") == "ok":
+            print(f"[+] [{res.get('profile')}] Đã gỡ Chrome Debugger: {res.get('detachedAll') or res.get('detached')}")
+        else:
+            print(f"[-] Thất bại: {res.get('error')}")
+            sys.exit(1)
+
+    elif args.command == "goto":
+        target = f" [Profile: {args.profile}]" if args.profile else ""
+        ag = f" [Agent: {args.agent}]" if args.agent else ""
+        print(f"[*] Đang điều hướng tới: {args.url}{target}{ag} ...")
+        res = call_bridge({"action": "navigate", "url": args.url, "timeout": args.timeout, "active": (args.mode == "normal")}, args=args)
+        if res.get("status") == "ok":
+            print(f"[+] [{res.get('profile')}] Tab #{res.get('tabId')} tải thành công! Tiêu đề: {res.get('title')}")
+        else:
+            print(f"[-] Thất bại ({res.get('code', 'ERROR')}): {res.get('error')}")
+            sys.exit(1)
 
     elif args.command == "click":
         target = f" [Profile: {args.profile}]" if args.profile else ""
         print(f"[*] Đang bấm vào phần tử: {args.selector or args.text}{target} ...")
-        res = call_bridge({"action": "click", "selector": args.selector, "text": args.text, "profile": args.profile})
+        res = call_bridge({"action": "click", "selector": args.selector, "text": args.text}, args=args)
         if res.get("status") == "ok":
-            print(f"[+] [{res.get('profile')}] Bấm thành công vào thẻ <{res.get('tagName')}>: '{res.get('text', '').strip()}'")
+            print(f"[+] [{res.get('profile')}] Tab #{res.get('tabId')} bấm thành công vào <{res.get('tagName')}>: '{str(res.get('text', '')).strip()}'")
         else:
-            print(f"[-] Thất bại: {res.get('error')}")
+            print(f"[-] Thất bại ({res.get('code', 'ERROR')}): {res.get('error')}")
+            sys.exit(1)
 
     elif args.command == "type":
         target = f" [Profile: {args.profile}]" if args.profile else ""
@@ -154,56 +286,58 @@ def main():
             "value": args.text,
             "clear": args.clear,
             "press_enter": args.enter,
-            "profile": args.profile
-        })
+        }, args=args)
         if res.get("status") == "ok":
-            print(f"[+] [{res.get('profile')}] Đã nhập nội dung thành công!")
+            print(f"[+] [{res.get('profile')}] Tab #{res.get('tabId')} đã nhập nội dung thành công!")
         else:
-            print(f"[-] Thất bại: {res.get('error')}")
+            print(f"[-] Thất bại ({res.get('code', 'ERROR')}): {res.get('error')}")
+            sys.exit(1)
 
     elif args.command == "upload":
         if not os.path.exists(args.file_path):
             print(f"[-] Không tìm thấy file: {args.file_path}")
-            return
+            sys.exit(1)
         target = f" [Profile: {args.profile}]" if args.profile else ""
         print(f"[*] Đang upload file '{args.file_path}' vào '{args.selector}'{target} ...")
         res = call_bridge({
             "action": "upload_file",
             "selector": args.selector,
             "filePath": os.path.abspath(args.file_path),
-            "profile": args.profile
-        })
+        }, args=args)
         if res.get("status") == "ok":
             print(f"[+] [{res.get('profile')}] Upload thành công! Tên: {res.get('fileName')}, Dung lượng: {res.get('fileSize')} bytes")
         else:
-            print(f"[-] Thất bại: {res.get('error')}")
+            print(f"[-] Thất bại ({res.get('code', 'ERROR')}): {res.get('error')}")
+            sys.exit(1)
 
     elif args.command == "eval":
-        res = call_bridge({"action": "eval", "code": args.code, "profile": args.profile})
+        res = call_bridge({"action": "eval", "code": args.code}, args=args)
         if res.get("status") == "ok":
             print(f"[+] [{res.get('profile')}] Kết quả thực thi:\n{res.get('result')}")
         else:
-            print(f"[-] Lỗi JavaScript: {res.get('error')}")
+            print(f"[-] Lỗi JavaScript ({res.get('code', 'ERROR')}): {res.get('error')}")
+            sys.exit(1)
 
     elif args.command == "screenshot":
         res = call_bridge({
             "action": "screenshot",
-            "profile": args.profile,
             "focus": (args.mode == "normal"),
+            "detach_after": (not args.keep_debugger and args.agent is None),
             "format": "jpeg" if str(args.out).lower().endswith((".jpg", ".jpeg")) else "png",
-        })
+        }, args=args)
         if res.get("status") == "ok" and res.get("screenshot"):
             data_url = res["screenshot"]
-            header, encoded = data_url.split(",", 1)
+            _, encoded = data_url.split(",", 1)
             img_data = base64.b64decode(encoded)
             with open(args.out, "wb") as f:
                 f.write(img_data)
-            print(f"[+] [{res.get('profile')}] ({res.get('method', args.mode)}) Đã lưu ảnh tại: {os.path.abspath(args.out)}")
+            print(f"[+] [{res.get('profile')}] Tab #{res.get('tabId')} ({res.get('method', args.mode)}) Đã lưu ảnh tại: {os.path.abspath(args.out)}")
         else:
-            print(f"[-] Thất bại: {res.get('error')}")
+            print(f"[-] Thất bại ({res.get('code', 'ERROR')}): {res.get('error')}")
+            sys.exit(1)
 
     elif args.command == "dom":
-        res = call_bridge({"action": "read_dom", "selector": args.selector, "profile": args.profile})
+        res = call_bridge({"action": "read_dom", "selector": args.selector}, args=args)
         if res.get("status") == "ok":
             if args.selector:
                 print(f"[+] [{res.get('profile')}] Text: {res.get('text')}")
@@ -217,20 +351,23 @@ def main():
                 for idx, inp in enumerate(res.get("inputs", [])[:10], 1):
                     print(f"    [{idx}] type='{inp.get('type')}', placeholder='{inp.get('placeholder')}'")
         else:
-            print(f"[-] Thất bại: {res.get('error')}")
+            print(f"[-] Thất bại ({res.get('code', 'ERROR')}): {res.get('error')}")
+            sys.exit(1)
 
     elif args.command == "scroll":
         res = call_bridge({
-            "action": "scroll", 
-            "direction": args.direction, 
-            "y": args.amount if args.direction == 'down' else -args.amount,
-            "profile": args.profile
-        })
+            "action": "scroll",
+            "direction": args.direction,
+            "y": args.amount if args.direction == "down" else -args.amount,
+        }, args=args)
         if res.get("status") == "ok":
             print(f"[+] [{res.get('profile')}] Đã cuộn trang thành công (Vị trí: Y={res.get('scrollY')})")
+        else:
+            print(f"[-] Thất bại ({res.get('code', 'ERROR')}): {res.get('error')}")
+            sys.exit(1)
 
     elif args.command == "logs":
-        res = call_bridge({"action": "get_console_logs", "profile": args.profile})
+        res = call_bridge({"action": "get_console_logs"}, args=args)
         if res.get("status") == "ok":
             logs = res.get("logs", [])
             print(f"[+] [{res.get('profile')}] Tổng cộng: {len(logs)} logs")
@@ -239,27 +376,32 @@ def main():
                 print(f"  {level_badge} | {l.get('text')}")
         else:
             print(f"[-] Thất bại: {res.get('error')}")
+            sys.exit(1)
 
     elif args.command == "tabs":
-        res = call_bridge({"action": "get_tabs", "profile": args.profile})
+        res = call_bridge({"action": "get_tabs"}, args=args)
         if res.get("status") == "ok":
             tabs = res.get("tabs", [])
             print(f"[+] [{res.get('profile')}] Các tab đang mở ({len(tabs)} tabs):")
             for t in tabs:
                 active_flag = " ⭐ [ACTIVE]" if t.get("active") else ""
-                print(f"  • Tab #{t.get('id')}: {t.get('title')} ({t.get('url')}){active_flag}")
+                owner_flag = f" 🔒 [AGENT: {t.get('owner_agent')}]" if t.get("owner_agent") else ""
+                print(f"  • Tab #{t.get('id')}: {t.get('title')} ({t.get('url')}){active_flag}{owner_flag}")
         else:
             print(f"[-] Thất bại: {res.get('error')}")
+            sys.exit(1)
 
     elif args.command == "download":
-        res = call_bridge({"action": "download", "url": args.url, "filename": args.filename, "profile": args.profile})
+        res = call_bridge({"action": "download", "url": args.url, "filename": args.filename}, args=args)
         if res.get("status") == "ok":
             print(f"[+] [{res.get('profile')}] Đã bắt đầu tải file! Download ID: {res.get('downloadId')}")
         else:
             print(f"[-] Thất bại: {res.get('error')}")
+            sys.exit(1)
 
     else:
         parser.print_help()
+
 
 if __name__ == "__main__":
     main()
