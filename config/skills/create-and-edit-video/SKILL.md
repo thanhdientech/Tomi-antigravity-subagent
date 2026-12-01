@@ -58,7 +58,7 @@ group: "Làm Phim & Video AI"
 
 | Nhu Cầu Của Người Dùng | Engine Tối Ưu Nhất | Ngôn Ngữ / Format | Đầu Ra (Output) |
 | :--- | :--- | :--- | :--- |
-| **Biên tập video trực quan, timeline đa track, áp 90 template ngành, bám sub tiếng Việt** | **AI Video Studio** | Web UI (Local 5186) + Python Whisper + FFmpeg | MP4 1080p/4K, phụ đề chuẩn âm, B-roll thông minh |
+| **⭐ Ưu tiên #1 — Hậu kỳ hoàn thiện video, dựng Project timeline chỉnh tay & xuất `FINAL/` chuẩn SEO (áp dụng mọi Team 4/5/12/14/17)** | **CapCut Desktop Studio (`capcut-desktop-studio` — Team 5)** | Python `pyCapCut` Draft (`J:\CapCut Drafts`) + FFmpeg fallback (`export-ffmpeg`) | Project CapCut sạch Safe-Zone `y=±0.82` & MP4 `1080p` lưu thẳng `FINAL/` |
 | **Biên tập video trực quan, timeline đa track, áp 90 template ngành, bám sub tiếng Việt** | **AI Video Studio** | Web UI (Local 5186) + Python Whisper + FFmpeg | MP4 1080p/4K, phụ đề chuẩn âm, B-roll thông minh |
 | **Làm video tin tức, dashboard nhảy số, bản đồ vệ tinh, giao diện UI** | **Remotion** | React + TypeScript | MP4 1080p/4K 60fps qua GPU Chromium |
 | **Làm video bài giảng giải thích thuật toán, vừa code vừa preview trên web** | **Motion Canvas** | TypeScript (Generator `yield*`) | Preview Web 60fps + MP4 / WebM / Image Sequence |

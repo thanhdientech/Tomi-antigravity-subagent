@@ -43,8 +43,9 @@ $SAMPLES  = "E:\DIEN APP\Tiep thi lien ke shoppe\Tim repo tim san pham shope lam
    - Áp dụng bộ lọc FFmpeg cắt Khung Vàng `trim=start=0:end=3.4,setpts=(dur/3.4)*PTS,fps=30` chống biến hình cuối clip; luôn đặt cờ `-loop 1` trước `-i file.png` khi `overlay` ảnh tĩnh.
    - Xuất tự động ảnh cuối mỗi cảnh (`qa_end_step_01..0N.jpg`) để `short-video-qa-auditor` soi kiểm chứng.
    - Giọng đọc từ `ai33.pro` / kho 231 giọng tại `D:\xampp\htdocs\voice-catalog\VOICES_DATA.json` (luôn kiểm chứng `vid` thật bằng `%USERPROFILE%\.gemini\config\tools\voice_catalog_cli.py --verify "<vid>"`) hoặc giọng gốc Veo 3.1 (Kênh `10`); nhạc nền từ `Suno AI` (`https://suno.com/create`) / SFX môi trường.
-4. **Giai đoạn 4 — Xuất Kép & Đồng Bộ:**
-   - Xuất đủ 2 phiên bản với các kênh DIY/hướng dẫn (Bản Có Giọng & Phụ đề Safe-Zone + Bản ASMR/Clean).
+4. **Giai đoạn 4 — Hậu Kỳ CapCut-First, Xuất Kép & Đồng Bộ `FINAL/`:**
+   - **Ưu tiên hậu kỳ CapCut Desktop (`capcut-desktop-studio` — Team 5):** Khi người dùng muốn tinh chỉnh đẹp trên timeline `9:16` (Safe-Zone Meta Reels/TikTok), dựng Draft CapCut vào `J:\CapCut Drafts` bằng `%USERPROFILE%\.gemini\config\plugins\team-video-editing-motion\skills\capcut-desktop-studio\scripts\capcut_draft_cli.py`; dự phòng tự động sang FFmpeg (`export-ffmpeg` hoặc script mẫu) khi gặp lỗi hoặc chạy hàng loạt.
+   - Xuất đủ 2 phiên bản với các kênh DIY/hướng dẫn (Bản Có Giọng & Phụ đề Safe-Zone + Bản ASMR/Clean) vào đúng thư mục `FINAL/` của dự án.
    - Lưu chuẩn `utf-8-sig` và đồng bộ sang Timeline Studio `:8500` nếu người dùng yêu cầu chỉnh kéo-thả thêm.
 
 ## 3. Giao Thức Nhóm & Trí Nhớ JavisOS

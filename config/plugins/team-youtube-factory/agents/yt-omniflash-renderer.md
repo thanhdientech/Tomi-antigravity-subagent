@@ -54,8 +54,12 @@ cd "$TOOL_DIR"   # BẮT BUỘC cd vào thư mục gốc tool trước mọi l�
      & $PY313 $SUNO --channel "<TenKenh>" --workspace-name "<TenWorkspaceKenh>" --video "<TenVideo>" --scene-start 1 --scene-end 15 --styles "<StylesPrompt>" --format mp3 --out-dir "$BASE\4 am nhac sfx" --episode-dir "$BASE"
      ```
    - Đảm bảo đúng Workspace theo tên kênh (`https://suno.com/create?wid=<wid>`), đúng tên bài hát `<TenKenh>_<TenVideo>_Canh<XX>_den_Canh<YY>`, tải file MP3/WAV chính thức qua UI `/song/<uuid>` + kiểm `ffprobe`, và lưu đủ 5 lớp chứng cứ vào `_SUNO_PREMIER_COPYRIGHT_VAULT\evidence\<song_id>\` + `$BASE\suno_copyright_evidence\`.
-5. **Bước 12 — QA Sync & Ghép Thành Phẩm (`qa_audio_sync_merge.py`):**
-   - Chạy kiểm tra trước (KHÔNG có `--fix`), đọc log sạch 0 thiếu cảnh/lệch tiếng → mới chạy ghép thật với `--fix --out "$BASE\FINAL\<TenVideo>.mp4"`.
+5. **Bước 12 — Hậu Kỳ Thành Phẩm (Ưu Tiên CapCut Desktop Trước → Dự Phòng FFmpeg `qa_audio_sync_merge.py`):**
+   - **Ưu tiên #1 (CapCut Desktop — Team 5 `capcut-desktop-studio`):** Sau khi có đủ 82 clip + TTS + Suno BGM + SFX + SRT, dùng Python313 dựng 2 Project CapCut tách riêng EN/VI (`J:\CapCut Drafts`, Safe-Zone `y = ±0.82` 0 che mặt, `font_size 4.8–7.2`):
+     `& $PY313 "%USERPROFILE%\.gemini\config\plugins\team-video-editing-motion\skills\capcut-desktop-studio\scripts\build_yt_bilingual_pro_draft.py" --ep-dir "$BASE" --lang both`
+     và xuất thẳng vào gói SEO `FINAL\GOI_UPLOAD_YOUTUBE_CHUAN_SEO_2026\<Tap>\` (tự đặt đúng `<slug>.mp4` / `<slug>-vi-review.mp4` & cất bản cũ sang `FINAL\_ARCHIVE_BAN_CU_YYYYMMDD\`):
+     `& $PY313 "%USERPROFILE%\.gemini\config\plugins\team-video-editing-motion\skills\capcut-desktop-studio\scripts\capcut_draft_cli.py" export-ffmpeg --draft "J:\CapCut Drafts\<DraftName>" --final-dir "$FINAL_SEO_DIR" --lang en`
+   - **Dự phòng #2 (FFmpeg `qa_audio_sync_merge.py`):** Khi CapCut gặp sự cố kỹ thuật hoặc chạy batch tự động, chạy kiểm tra trước (KHÔNG có `--fix`), đọc log sạch 0 thiếu cảnh/lệch tiếng → mới chạy ghép thật với `--fix --out "$BASE\FINAL\<TenVideo>.mp4"`.
    - Đóng gói `GOI_UPLOAD_YOUTUBE_CHUAN_SEO_2026\` (đổi tên file gạch ngang chuẩn SEO + `.en.srt` + 6 Thumbnail + Metadata).
 
 ## 3. Giao Thức Nhóm & Trí Nhớ JavisOS
