@@ -1,0 +1,12 @@
+{
+  "name": "team-ai-music-factory",
+  "version": "1.1.0",
+  "description": "Team Nhà Máy Kênh Nhạc AI YouTube & Facebook (Suno Pro/Premier + Edit Video 1080p + Pháp Lý 5 Lớp + Minh Chứng Con Người + iFixAi Audit 5 Trụ Cột): 4 Subagent khép kín từ sáng tác lời Việt (music-lyric-songwriter), tự động điều khiển Suno tải WAV & lưu 5 lớp bản quyền (music-suno-operator), dựng video 1080p có lời đồng bộ + sóng FFT + hạt bụi chống ảnh tĩnh (music-video-producer) đến kiểm toán QA, chống bịa đặt iFixAi & pháp lý độc lập (music-qa-legal-auditor).",
+  "displayName": "Team 17: Nhà Máy Nhạc AI Suno Pro/Premier & Kênh YouTube/Facebook",
+  "author": "INFOASIA",
+  "suggestedPrompts": [
+    "Điều phối Team 17 sản xuất Tập mới 5 bài Indie Acoustic Chữa Lành cho kênh An (@AnMusic)",
+    "Tạo nhạc WAV có lời tiếng Việt trên Suno Premier, tải Aligned Lyrics và lưu chứng cứ bản quyền 5 lớp",
+    "Render video 1080p FFmpeg GPU (-14 LUFS), khởi tạo HUMAN_CREATIVE_PROOF.md và chấm QA iFixAi A-F"
+  ]
+}
