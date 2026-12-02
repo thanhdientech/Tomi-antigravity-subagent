@@ -26,6 +26,15 @@ try {
 } catch (e) {}
 
 async function detectAndSyncProfileIdentity() {
+  // 1. Prioritize custom profile name saved via Extension Popup (chrome.storage.local)
+  try {
+    const stored = await chrome.storage.local.get(["profile_name"]);
+    if (stored && stored.profile_name && String(stored.profile_name).trim()) {
+      currentProfileName = String(stored.profile_name).trim();
+    }
+  } catch (e) {}
+
+  // 2. Read Chrome profile email dynamically via chrome.identity (also forwarded to Bridge profile_map.json)
   try {
     if (chrome.identity && chrome.identity.getProfileUserInfo) {
       const info = await new Promise((resolve) => {
@@ -37,63 +46,19 @@ async function detectAndSyncProfileIdentity() {
       });
       if (info && info.email) {
         currentProfileEmail = info.email.toLowerCase().trim();
-        if (currentProfileEmail.includes("work_profile_main")) {
-          currentProfileName = "infoasia";
-          await chrome.storage.local.set({ profile_name: "infoasia" });
-          return;
-        } else if (currentProfileEmail.includes("render_profile_a")) {
-          currentProfileName = "54";
-          await chrome.storage.local.set({ profile_name: "54" });
-          return;
-        } else if (currentProfileEmail.includes("render_profile_b")) {
-          currentProfileName = "7";
-          await chrome.storage.local.set({ profile_name: "7" });
-          return;
-        } else if (currentProfileEmail.includes("suno_profile_a")) {
-          currentProfileName = "67";
-          await chrome.storage.local.set({ profile_name: "67" });
-          return;
-        } else if (currentProfileEmail.includes("custom_profile_c")) {
-          currentProfileName = "nerhordensankhau";
-          await chrome.storage.local.set({ profile_name: "nerhordensankhau" });
-          return;
+        // Auto-derive a unique portable profile key from email prefix if user has not set a custom name
+        if (!currentProfileName || currentProfileName === "default") {
+          const emailPrefix = currentProfileEmail.split("@")[0].replace(/[^a-z0-9._-]/g, "");
+          if (emailPrefix) {
+            currentProfileName = emailPrefix;
+          }
         }
       }
     }
   } catch (e) {}
 
-  try {
-    const stored = await chrome.storage.local.get(["profile_name"]);
-    if (stored && stored.profile_name) {
-      currentProfileName = stored.profile_name;
-    }
-  } catch (e) {}
-
-  // Also inspect open tabs if still "default"
-  if (currentProfileName === "default" || !currentProfileName) {
-    try {
-      const allTabs = await chrome.tabs.query({});
-      for (const t of allTabs) {
-        const u = (t.url || "").toLowerCase();
-        if (u.includes("aacb95cd-e131-42cd-acd4-5bfc4d3bec73") || u.includes("874baf0e-51d7-4b4a-a654-1dd8f6582763") || u.includes("15c8774e-317b-4f96-9c2d-bc71fa78fe22")) {
-          currentProfileName = "54";
-          await chrome.storage.local.set({ profile_name: "54" });
-          break;
-        } else if (u.includes("76f30d31-a8f7-4ef0-80f4-bfbc1bf12a6c")) {
-          currentProfileName = "7";
-          await chrome.storage.local.set({ profile_name: "7" });
-          break;
-        } else if (u.includes("suno.com")) {
-          currentProfileName = "67";
-          await chrome.storage.local.set({ profile_name: "67" });
-          break;
-        } else if (u.includes("infoasia.vn") || u.includes("sc-domain:infoasia.vn")) {
-          currentProfileName = "infoasia";
-          await chrome.storage.local.set({ profile_name: "infoasia" });
-          break;
-        }
-      }
-    } catch (e) {}
+  if (!currentProfileName) {
+    currentProfileName = "default";
   }
 }
 
