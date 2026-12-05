@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suno 0-Quota Downloader v2.0 + Pháp Lý 5 Lớp</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1>Suno 0-Quota Downloader</h1>
+          <p class="subtitle">Team 17 v2.1 · MasterAudio + Gom thư mục chuẩn</p>
+        </div>
+      </div>
+      <span class="quota-badge">0/60 LƯỢT</span>
+    </header>
+
+    <div id="captchaBanner" class="banner banner-warn hidden">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <div>
+        <strong>Phát hiện xác minh người thật (CAPTCHA)</strong>
+        <p>Hãy tick xác minh trên tab nguồn tải ngoài vừa mở, sau đó bấm <strong>Tiếp tục</strong>.</p>
+      </div>
+    </div>
+
+    <div id="toastMsg" class="banner banner-info hidden"></div>
+
+    <section class="card">
+      <div class="toolbar">
+        <label for="linksInput" class="section-label">Danh sách link Suno (<span id="urlCount">0</span> bài)</label>
+        <div class="tool-actions">
+          <button id="btnScanSuno" class="btn-chip" title="Lấy link bài hát đang mở hoặc cả Workspace trên tab suno.com">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Quét tab Suno
+          </button>
+          <button id="btnLoadTxt" class="btn-chip" title="Nạp file danh sách link .txt / .csv">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Nạp .txt
+          </button>
+          <input id="fileInputTxt" type="file" accept=".txt,.csv,.md" class="hidden" />
+          <button id="btnClear" class="btn-chip btn-chip-ghost" title="Xóa ô nhập">Xóa</button>
+        </div>
+      </div>
+      <textarea id="linksInput" rows="3" placeholder="Dán 1 hoặc nhiều link Suno (mỗi dòng 1 link):&#10;https://suno.com/song/c320fb35-2a23-4de3-9df2-8a277ec8983b"></textarea>
+    </section>
+
+    <section class="card settings-grid">
+      <div>
+        <div class="section-label">Định dạng tải</div>
+        <div class="format-group" role="radiogroup" aria-label="Định dạng tải">
+          <button type="button" class="fmt-btn active" data-fmt="wav">
+            <strong>WAV</strong>
+            <span>24-bit · 48kHz</span>
+          </button>
+          <button type="button" class="fmt-btn" data-fmt="original">
+            <strong>M4A</strong>
+            <span>Nhanh nhất</span>
+          </button>
+          <button type="button" class="fmt-btn" data-fmt="mp3">
+            <strong>MP3 320</strong>
+            <span>320 kbps</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="providerSelect" class="section-label">Nguồn tải ngoài (lỗi hết = DỪNG, không tải trực tiếp Suno)</label>
+        <select id="providerSelect" class="select-input">
+          <option value="auto">Tự động: MasterAudio → SunoDownload → SunoDown</option>
+          <option value="masteraudio">MasterAudio.pro (WAV 24-bit · Khuyên dùng)</option>
+          <option value="sunodownload">SunoDownload.io (Dự phòng 1)</option>
+          <option value="sunodown">Suno-Down.com (Dự phòng 2)</option>
+        </select>
+      </div>
+
+      <div class="folder-row">
+        <div class="field">
+          <label for="subfolderInput" class="section-label">Thư mục gom bài trong Downloads (hỗ trợ thư mục con)</label>
+          <input id="subfolderInput" type="text" value="Suno_0_Quota" placeholder="VD: Suno_0_Quota/TinhTamThienCa_PhatGiao" />
+          <div id="folderPreview" class="folder-preview">Downloads\Suno_0_Quota\ (01_Nhac_Audio\ + 02_Ho_So_Phap_Ly\)</div>
+        </div>
+        <label class="checkbox-inline" title="Tự đóng tab nền sau khi tải xong cả danh sách">
+          <input id="chkCloseTab" type="checkbox" checked />
+          <span>Tự đóng tab</span>
+        </label>
+      </div>
+
+      <div class="legal-box">
+        <label class="checkbox-legal">
+          <input id="chkLegalPack" type="checkbox" checked />
+          <div>
+            <strong>Tải kèm Khung Pháp Lý 5 Lớp (0 lượt Suno)</strong>
+            <span>Lưu JSON ownership, billing, aligned lyrics, lời gốc &amp; thư kháng cáo EN</span>
+          </div>
+        </label>
+
+        <details id="legalDetails" class="legal-details">
+          <summary>Điền sẵn Chủ Kênh / Số Hóa Đơn Suno (tùy chọn)</summary>
+          <div class="legal-grid">
+            <input id="metaChannel" type="text" placeholder="Tên kênh YouTube / Facebook" />
+            <input id="metaEmail" type="text" placeholder="Email tài khoản Suno trả phí" />
+            <input id="metaInvoice" type="text" placeholder="Số Hóa Đơn (Invoice #)" />
+            <input id="metaReceipt" type="text" placeholder="Số Biên Lai (Receipt #)" />
+          </div>
+          <p class="legal-hint">Thông tin chỉ lưu cục bộ trên Chrome máy bạn để điền sẵn vào thư kháng cáo Content ID.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="primary-actions">
+      <button id="btnStart" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="btnStartLabel">Tải Nhạc + Pháp Lý</span>
+      </button>
+      <button id="btnLegalOnly" class="btn-secondary" title="Chỉ tải bộ Khung Pháp Lý 5 Lớp (không tải lại file nhạc)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Pháp lý
+      </button>
+      <button id="btnResume" class="btn-warn hidden">Tiếp tục</button>
+      <button id="btnStop" class="btn-danger hidden">Dừng</button>
+      <button id="btnOpenFolder" class="btn-secondary" title="Mở thư mục Downloads">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      </button>
+    </div>
+
+    <section id="progressSection" class="card hidden">
+      <div class="progress-head">
+        <span id="progressSummary">Tiến độ: 0 / 0 bài</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <ul id="queueList" class="queue-list"></ul>
+    </section>
+
+    <footer class="footer">
+      <span>Tự đổi tên sạch (bỏ <code>MAP-</code>) · Lỗi nguồn ngoài = DỪNG (<code>0/60</code> lượt Suno)</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

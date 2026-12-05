@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Suno 0-Quota Downloader (Team 17)",
+  "short_name": "Suno 0-Quota",
+  "version": "2.1.0",
+  "description": "Tải nhạc Suno 0/60 lượt (WAV 24-bit/M4A/MP3 320) qua MasterAudio.pro + tự dự phòng nguồn ngoài + Bộ Pháp Lý 5 Lớp (không chạm quota Suno).",
+  "permissions": [
+    "tabs",
+    "storage",
+    "downloads",
+    "activeTab",
+    "scripting",
+    "alarms",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://masteraudio.pro/*",
+    "https://sunodownload.io/*",
+    "https://suno-down.com/*",
+    "https://suno.com/*",
+    "https://studio-api.prod.suno.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Mở Suno 0-Quota Downloader (Thanh Bên)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://masteraudio.pro/tools/suno-downloader*",
+        "https://sunodownload.io/*",
+        "https://suno-down.com/*"
+      ],
+      "js": [
+        "content_downloader.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
